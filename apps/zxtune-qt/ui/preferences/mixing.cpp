@@ -18,6 +18,8 @@
 #include "mixing.ui.h"
 
 #include "core/parameters.h"
+#include "core/plugin.h"
+#include "core/plugin_attrs.h"
 #include "module/attributes.h"
 #include "parameters/accessor.h"
 #include "sound/mixer_parameters.h"
@@ -35,6 +37,7 @@
 
 #include <algorithm>
 #include <array>
+#include <map>
 #include <utility>
 #include <vector>
 
@@ -71,18 +74,43 @@ namespace
     return names.empty() ? 0 : 1 + std::count(names.begin(), names.end(), '\n');
   }
 
+  // Playlist items do not keep plugins capabilities, so they are looked up by the type once
+  uint_t GetPluginCapabilities(StringView type)
+  {
+    class CapabilitiesCollector : public ZXTune::PluginVisitor
+    {
+    public:
+      void Visit(const ZXTune::Plugin& plugin) override
+      {
+        // Multitrack formats (e.g. AY) have container and player plugins of the same id
+        Result[String(plugin.Id())] |= plugin.Capabilities();
+      }
+
+      std::map<String, uint_t, std::less<>> Result;
+    };
+    static const auto capabilities = [] {
+      CapabilitiesCollector collector;
+      ZXTune::EnumeratePlugins(collector);
+      return std::move(collector.Result);
+    }();
+    const auto it = capabilities.find(type);
+    return it != capabilities.end() ? it->second : 0;
+  }
+
   MixerTarget GetMixerTarget(const Playlist::Item::Data& item)
   {
+    using namespace ZXTune::Capabilities::Module::Device;
     MixerTarget res;
     const auto type = item.GetType();
-    if (item.GetCapabilities().IsAYM())
+    const auto caps = GetPluginCapabilities(type);
+    if (0 != (caps & (AY38910 | TURBOSOUND)))
     {
       res.Valid = true;
       res.Kind = UI::MixingSettingsWidget::AYM;
       const auto chips = GetChannelsNamesCount(item) / AYM_CHANNELS_NAMES_PER_CHIP;
       res.Count = std::clamp<unsigned>(static_cast<unsigned>(chips), 1, MAX_CHIPS);
     }
-    else if (item.GetCapabilities().IsDAC())
+    else if (0 != (caps & DAC))
     {
       if (IsOneOf(type, DAC_3CHANNELS_TYPES))
       {
