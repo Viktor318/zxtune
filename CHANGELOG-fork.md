@@ -7,6 +7,18 @@ the `develop` branch of the original ZXTune
 ([vitamin-caig/zxtune](https://github.com/vitamin-caig/zxtune)). The
 changes of ZXTune itself are in the original repository.
 
+## Unreleased
+
+### Brought in from the original ZXTune
+
+- **Multi-song tracker modules**: the sequences of MOD, XM, IT and the other
+  modules played by OpenMPT show up as separate tunes with their own
+  titles, and playback no longer runs over into the next sequence.
+- **Seeking in the libxmp formats** (DTT, EMOD, FNK, LIQ, MED2–4, STIM,
+  STX): so far the position did not move. Seeking jumps to the start of
+  the nearest pattern before the target.
+- Embedded XSPF playlists keep the selected tune of a multi-song file.
+
 ## r5112-hu.1 – 2026-11-18
 
 ### Hungarian interface

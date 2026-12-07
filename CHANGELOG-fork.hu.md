@@ -7,6 +7,19 @@ az eredeti ZXTune `develop` ágához képest
 ([vitamin-caig/zxtune](https://github.com/vitamin-caig/zxtune)). Magának a
 ZXTune-nak a változásai az eredeti repóban vannak.
 
+## Kiadatlan
+
+### Az eredeti ZXTune-ból behozva
+
+- **Többdalos tracker-modulok**: a MOD, XM, IT és a többi OpenMPT-vel
+  lejátszott modul sorozatai külön dalként jelennek meg, saját címmel, és
+  a lejátszás nem fut át a következő sorozatba.
+- **Tekerés a libxmp-formátumokban** (DTT, EMOD, FNK, LIQ, MED2–4, STIM,
+  STX): eddig a pozíció nem mozdult. A tekerés a cél előtti legközelebbi
+  minta (pattern) elejére ugrik.
+- A lejátszási listába ágyazott XSPF-listákban megmarad a többdalos fájl
+  kiválasztott dala.
+
 ## r5112-hu.1 – 2026-11-18
 
 ### Magyar felület
