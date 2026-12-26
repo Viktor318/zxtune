@@ -19,6 +19,9 @@ ZXTune-nak a változásai az eredeti repóban vannak.
   minta (pattern) elejére ugrik.
 - A lejátszási listába ágyazott XSPF-listákban megmarad a többdalos fájl
   kiválasztott dala.
+- **Tekerés ismétlés után**: ha a dal már körbeért, a tekerés eddig rossz
+  belső állapotból folytatta (AY/YM, `.ay`, TurboSound, CHI, DST); most
+  ugyanúgy szól, mint az első lejátszáskor.
 
 ## r5112-hu.1 – 2026-11-18
 

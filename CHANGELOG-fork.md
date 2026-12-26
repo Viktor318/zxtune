@@ -18,6 +18,9 @@ changes of ZXTune itself are in the original repository.
   STX): so far the position did not move. Seeking jumps to the start of
   the nearest pattern before the target.
 - Embedded XSPF playlists keep the selected tune of a multi-song file.
+- **Seeking after a loop**: once a tune had looped, seeking continued from a
+  wrong internal state (AY/YM, `.ay`, TurboSound, CHI, DST); now it sounds
+  the same as during the first pass.
 
 ## r5112-hu.1 – 2026-11-18
 
