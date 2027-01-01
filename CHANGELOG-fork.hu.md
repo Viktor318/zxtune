@@ -22,6 +22,21 @@ ZXTune-nak a változásai az eredeti repóban vannak.
 - **Tekerés ismétlés után**: ha a dal már körbeért, a tekerés eddig rossz
   belső állapotból folytatta (AY/YM, `.ay`, TurboSound, CHI, DST); most
   ugyanúgy szól, mint az első lejátszáskor.
+- **Atari ST zenék**: SNDH- és SC68-fájlok lejátszása, az ICE-tömörítettek
+  is.
+- **Pattern-nézet**: a Pozíció/Pattern/Sor mező fölé állva buboréksúgó
+  mutatja az éppen szóló patternt; a `zxtune123`-ban `--analyzer=track`. A
+  külön modulokból összefűzött TS-fájloknál még nincs.
+- **HES (PC Engine)**: a dalok száma és hossza beépített adatbázisból jön,
+  az eddig néma CD-s játékok megszólalnak.
+- Javítások: néma KSS-fájlok, hibás LIQ-minták, torz V2M-hang, összeomlás
+  egyes NCSF-fájloknál, ASYLUM AMF és FM Tracker modulok felismerése.
+
+### Javítva
+
+- A keverőlapokon a Sztereó mód, Összes némítása, Összes engedélyezése és
+  Minden csúszka alaphelyzetbe felirat angolul jelent meg, ha a program a
+  repóban lévő lefordított fájlokkal készült.
 
 ## r5112-hu.1 – 2026-11-18
 

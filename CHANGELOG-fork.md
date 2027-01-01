@@ -21,6 +21,21 @@ changes of ZXTune itself are in the original repository.
 - **Seeking after a loop**: once a tune had looped, seeking continued from a
   wrong internal state (AY/YM, `.ay`, TurboSound, CHI, DST); now it sounds
   the same as during the first pass.
+- **Atari ST music**: SNDH and SC68 files are played, ICE-packed ones
+  included.
+- **Pattern view**: hovering over the Position/Pattern/Line field shows the
+  pattern being played in a tooltip; in `zxtune123` use `--analyzer=track`.
+  Not available yet for TS files joined from separate modules.
+- **HES (PC Engine)**: track count and durations come from a built-in
+  database, CD games that used to be silent now play.
+- Fixes: silent KSS files, broken LIQ samples, distorted V2M sound, a crash on
+  some NCSF files, detection of ASYLUM AMF and FM Tracker modules.
+
+### Fixed
+
+- Hungarian UI: Stereo mode, Mute all, Enable all and Reset all sliders on the
+  mixer pages were shown in English when the program was built with the
+  compiled translations from the repository.
 
 ## r5112-hu.1 – 2026-11-18
 
