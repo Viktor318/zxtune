@@ -21,6 +21,15 @@ implementations plug in here.
   quirk, active channels).
 - `Renderer::Ptr` is mutable and must not be shared between concurrent render loops.
 
+## Track presentation
+
+Discover [`TrackPresentation`](track_presentation.h) by casting the holder, not by checking
+`Information::Track` or live `State::Track`. `GetPattern(index)` returns display text on demand:
+one line per row, newline-separated with no trailing newline. An invalid index or unavailable
+pattern returns an empty string. Keep the holder alive while requesting text. Implementations
+must allow concurrent requests, including during playback. Use live `State::Track` to select
+the pattern and highlight its current row.
+
 ## Additional files
 
 `AdditionalFiles` is an optional holder extension: `Enumerate` lists unresolved relative
@@ -55,6 +64,12 @@ strings.
 `Factory`, `ExternalParsingFactory`, and `MultitrackFactory` create holders from binary,
 chiptune, or multitrack containers with initial properties, bridging `src/formats` to
 `Holder`.
+
+HES finds the catalog row by CRC32 of the decoded bytes, then uses the selected
+raw ID to look up the duration. A catalog length
+sets both holder duration and the renderer's playback window. Missing lengths
+retain the normal GME timing fallback. Each source declares its selector
+bound through the length of its positional timing list, including untimed slots.
 
 ## Invariants
 

@@ -37,7 +37,7 @@ public:
 	header_t const& header() const      { return header_; }
 	
 	// Pointer to ROM data, for getting track information from
-	byte const* data() const            { return rom.begin(); }
+	byte const* data() const            { return original.begin() + rom.pad(); }
 	int data_size() const               { return rom.file_size(); }
 	
 	// Adjusts rate play routine is called at, where 1.0 is normal.
@@ -71,6 +71,7 @@ private:
 	typedef int addr_t;
 	Hes_Cpu  cpu;
 	Rom_Data rom;
+	blargg_vector<byte> original; // unmodified copy of rom, since tracks can write to it
 	header_t header_;
 	time_t   play_period;
 	int      timer_base;
@@ -104,6 +105,7 @@ private:
 	Hes_Apu_Adpcm adpcm_;
 	byte    ram [Hes_Cpu::page_size];
 	byte    sgx [3 * Hes_Cpu::page_size + Hes_Cpu::cpu_padding];
+	byte    no_data [Hes_Cpu::page_size + Hes_Cpu::cpu_padding]; // unmapped banks, never written
 	
 	void irq_changed();
 	void run_until( time_t );

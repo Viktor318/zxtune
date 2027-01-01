@@ -18,6 +18,9 @@ prefix and return unpacked data. Family types expose `T::Ptr`.
 - `decoders.h` lists tracker, AY/YM, digital, FM, SAA, emulation, and music-file decoders.
 - `PatchedDataBuilder` applies patched-data transformations; common helpers create
   containers with known or calculated CRCs.
+- Digital Studio's `ChannelBuilder::SetEnd` and ChipTracker's `ChannelBuilder::SetStop`
+  report encoded terminators on the row where they occur. Players retain them for pattern
+  presentation, not as playback commands.
 
 ## Archived
 
@@ -46,6 +49,10 @@ prefix and return unpacked data. Family types expose `T::Ptr`.
 - `Decoder`: description, format, fast `Check`, `Decode`.
 - `multitrack/decoders.h` covers indivisible-track formats such as SID, NSF, GBS, SAP, KSS,
   and HES.
+- HES uses a supplied catalog bound over the decoded bytes as its track count.
+  Bounds of 1–256 are valid; a missing or invalid bound falls back to 32.
+  The bound is not a song count. A bound of one opens raw track zero at the
+  root; otherwise the decoder preserves the header start index.
 
 ## Invariants
 
